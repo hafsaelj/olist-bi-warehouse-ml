@@ -221,9 +221,10 @@ Renseigner les identifiants PostgreSQL locaux, puis cliquer sur Actualiser.
 
 - **Direction** : cartes KPI avec cibles et couleurs d'alerte, évolution mensuelle du chiffre d'affaires et répartition géographique du chiffre d'affaires par État.
 - **Opérations** : filtres par catégorie et par État, analyse de l'impact du retard sur la satisfaction client et identification des vendeurs à surveiller.
+- **Clients à risque** : liste des commandes à risque classées par score décroissant, filtrable par État du client et par catégorie de produit.
 
 Les indicateurs du tableau de bord ont été comparés aux résultats des analyses SQL.
 
 Les détails du modèle de données, des mesures DAX, des cibles et des tests de validation sont disponibles dans le fichier `documentation_powerbi.md`.
 
-La troisième page consacrée au Machine Learning sera ajoutée après l'alimentation de la table `dw.score_mecontentement`.
+La page « Clients à risque » nécessite l'exécution préalable de l'étape 10 pour alimenter la table `dw.score_mecontentement`. Après l'insertion des prédictions, actualiser le tableau de bord.

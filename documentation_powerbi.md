@@ -250,9 +250,56 @@ Une troisième page sera ajoutée après la finalisation du modèle de prédicti
 
 Cette extension permettra d'exploiter les résultats du modèle Machine Learning dans le tableau de bord.
 
-## 10. État d'avancement
+## 10. Page « Clients à risque »
+## Page « Clients à risque »
 
-- Page Direction : terminée.
-- Page Opérations : terminée.
-- Validation des indicateurs et des filtres : terminée.
-- Page Machine Learning : en attente de l'intégration des prédictions.
+La troisième page du tableau de bord répond au défi final de prédiction du mécontentement des clients.
+
+### Intégration des prédictions
+
+La table `dw.score_mecontentement` est importée depuis PostgreSQL. Elle contient initialement 94 458 prédictions correspondant à 94 458 commandes distinctes, dont 17 545 commandes prédites à risque.
+
+Dans Power Query, les scores sont triés par date de calcul décroissante afin de conserver uniquement la prédiction la plus récente pour chaque commande.
+
+Une relation active de type 1:* à sens unique relie `dw commandes` à `dw score_mecontentement` par `order_id`.
+
+### Contenu de la page
+
+- Filtre par État du client.
+- Filtre par catégorie de produit.
+- Tableau contenant l'identifiant de la commande, le score de risque, la classe prédite et la date du calcul.
+- Classement décroissant des scores.
+- Filtrage des commandes dont la classe prédite est égale à 1.
+
+La période affichée commence le 23 mai 2018 afin d'exclure les commandes utilisées pendant l'apprentissage et la validation du modèle.
+
+### Mesure DAX
+
+La mesure suivante permet de filtrer les prédictions selon la catégorie des produits présents dans chaque commande :
+
+```dax
+Commande categorie visible =
+VAR CommandesFiltrees =
+    VALUES('dw fact_ventes'[order_id])
+RETURN
+    IF(
+        SELECTEDVALUE('dw score_mecontentement'[order_id])
+            IN CommandesFiltrees,
+        1,
+        0
+    )
+```
+
+Cette mesure est utilisée comme filtre du tableau avec la valeur 1.
+
+### Tests de validation
+
+| Test | Score maximal affiché |
+|---|---:|
+| Sans filtre de catégorie ou d'État | 93,82 % |
+| État SP | 91,55 % |
+| Catégorie health_beauty | 93,50 % |
+
+Les tests visuels confirment la réaction du tableau aux deux filtres et la conservation du tri décroissant.
+
+Les scores représentent des estimations du risque de mécontentement et non des certitudes. Les performances et les limites du modèle sont détaillées dans `ml_documentation.md`.
