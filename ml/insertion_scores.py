@@ -10,9 +10,9 @@ from sqlalchemy.engine import URL
 DOSSIER = Path(__file__).resolve().parent
 
 VARIABLES = [
-    "delai_jours", "retard_jours", "frais_port_total", "prix_total",
-    "nb_articles", "nb_vendeurs", "nb_echeances", "vendeur_autre_etat",
-    "categorie", "type_paiement_principal",
+    "delai_jours", "retard_jours", "delai_estime_jours", "frais_port_total",
+    "prix_total", "nb_articles", "nb_vendeurs", "nb_echeances", "vendeur_autre_etat",
+    "categorie", "type_paiement_principal", "etat_client",
 ]
 
 url = URL.create(
