@@ -7,6 +7,7 @@
 - Visual Studio Code
 - Git
 - Les 9 fichiers CSV dans le dossier `data/`
+- Power BI Desktop
 
 ## Ordre d'exécution
 
@@ -161,3 +162,31 @@ Les requêtes utilisent les données du schéma `dw` et ne modifient pas les don
 Les montants financiers sont exprimés en BRL et les délais de livraison en jours.
 
 Les interprétations sont documentées dans le fichier `interpretation_analyses.md`, situé à la racine du projet.
+
+
+### 10. Visualisation des données avec Power BI
+
+Après le chargement et la validation du Data Warehouse, ouvrir le fichier `powerbi/dashboard.pbix` dans Power BI Desktop.
+
+Le tableau de bord utilise les données du schéma `dw` de la base PostgreSQL `olist_bi`.
+
+#### Configuration de la connexion
+
+- Serveur : `localhost:5432`.
+- Base de données : `olist_bi`.
+- Mode de connexion : Importation.
+
+Si nécessaire, modifier les paramètres de connexion dans Transformer les données > Paramètres des sources de données.
+
+Renseigner les identifiants PostgreSQL locaux, puis cliquer sur Actualiser.
+
+#### Pages du tableau de bord
+
+- **Direction** : cartes KPI avec cibles et couleurs d'alerte, évolution mensuelle du chiffre d'affaires et répartition géographique du chiffre d'affaires par État.
+- **Opérations** : filtres par catégorie et par État, analyse de l'impact du retard sur la satisfaction client et identification des vendeurs à surveiller.
+
+Les indicateurs du tableau de bord ont été comparés aux résultats des analyses SQL.
+
+Les détails du modèle de données, des mesures DAX, des cibles et des tests de validation sont disponibles dans le fichier `documentation_powerbi.md`.
+
+La troisième page consacrée au Machine Learning sera ajoutée après l'alimentation de la table `dw.score_mecontentement`.
