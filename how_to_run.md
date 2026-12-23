@@ -140,3 +140,24 @@ Lors de chaque réexécution :
 Après chaque réexécution, lancer `sql/verification_etl.sql` pour contrôler les résultats.
 
 Cette stratégie est adaptée au jeu de données Olist fixe utilisé dans le projet. Elle ne constitue pas un mécanisme complet de synchronisation des modifications et des suppressions des données sources.
+
+
+### 9. Exécution des analyses SQL
+
+Après le chargement et la validation du Data Warehouse, ouvrir le fichier `sql/analyse.sql` dans pgAdmin en étant connecté à la base `olist_bi`.
+
+Exécuter les requêtes une par une afin de consulter les résultats de chaque analyse.
+
+Ce script contient 13 analyses réparties en cinq parties :
+
+- A. Analyse des ventes (5 analyses).
+- B. Analyse des livraisons (2 analyses).
+- C. Analyse de la satisfaction client (2 analyses).
+- D. Analyse des vendeurs (2 analyses).
+- E. Indicateurs complémentaires (2 analyses).
+
+Les requêtes utilisent les données du schéma `dw` et ne modifient pas les données de l'entrepôt.
+
+Les montants financiers sont exprimés en BRL et les délais de livraison en jours.
+
+Les interprétations sont documentées dans le fichier `interpretation_analyses.md`, situé à la racine du projet.
