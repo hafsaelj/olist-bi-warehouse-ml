@@ -8,6 +8,7 @@
 - Git
 - Les 9 fichiers CSV dans le dossier `data/`
 - Power BI Desktop
+- Python avec Jupyter (extension Jupyter dans VS Code)
 
 ## Ordre d'exécution
 
@@ -164,7 +165,43 @@ Les montants financiers sont exprimés en BRL et les délais de livraison en jou
 Les interprétations sont documentées dans le fichier `interpretation_analyses.md`, situé à la racine du projet.
 
 
-### 10. Visualisation des données avec Power BI
+### 10. Machine Learning : prédiction des clients mécontents
+
+À faire après l'ETL (étapes 6 et 7).
+
+**a. Installer les bibliothèques** (une seule fois), depuis la racine du projet :
+
+```powershell
+pip install pandas numpy matplotlib "scikit-learn>=1.5" sqlalchemy psycopg2-binary joblib jupyter ipykernel
+```
+
+**b. Exécuter le notebook** : ouvrir `ml/prediction_mecontentement.ipynb` dans VS Code, choisir le noyau Python, puis cliquer sur **Run All**. Saisir le mot de passe PostgreSQL quand il est demandé. La recherche des réglages peut prendre plusieurs minutes.
+
+Vérifier que la dernière cellule n'est pas entourée de `"""`, sinon rien n'est sauvegardé. Les fichiers `modele_mecontentement.joblib` et `extraction_ml.sql` doivent apparaître dans `ml/`.
+
+**c. Insérer les scores** :
+
+```powershell
+python ml/insertion_scores.py
+```
+
+Le mot de passe ne s'affiche pas pendant la saisie. Avec nos données, le script affiche `94458 scores insérés dans dw.score_mecontentement`.
+
+Exécuter ce script **une seule fois** : chaque exécution ajoute de nouvelles lignes.
+
+**d. Vérifier** dans pgAdmin, sur la base `olist_bi` :
+
+```sql
+SELECT order_id, probabilite, classe_predite, date_calcul
+FROM dw.score_mecontentement
+ORDER BY probabilite DESC
+LIMIT 10;
+```
+
+La documentation détaillée et l'interprétation des graphiques sont dans `ml_documentation.md`.
+
+
+### 11. Visualisation des données avec Power BI
 
 Après le chargement et la validation du Data Warehouse, ouvrir le fichier `powerbi/dashboard.pbix` dans Power BI Desktop.
 
