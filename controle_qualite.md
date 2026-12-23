@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Dates de livraison manquantes | 2 965 commandes (2,98 %) | Conserver les commandes avec une date de livraison à NULL. Les exclure du calcul des délais et des retards de livraison. |
 | 2 | Catégories de produits manquantes | 610 produits (1,85 %) | Remplacer les catégories manquantes par « Unknown » afin de préserver les produits et leurs données de vente. |
-| 3 | Traductions de catégories manquantes | 2 catégories concernant 13 produits | Conserver le nom portugais comme valeur de remplacement en l'absence de traduction anglaise. |
+| 3 | Traductions de catégories manquantes | 2 catégories concernant 13 produits | Traduire manuellement en anglais les deux catégories dont la traduction est absente du fichier source. |
 | 4 | Plusieurs avis pour une même commande | 547 commandes, 1 098 avis concernés, dont 551 supplémentaires | Conserver un seul avis valide par commande, en sélectionnant le plus récent selon `review_answer_timestamp`, avec un critère de départage en cas d'égalité. |
 | 5 | Écarts entre les paiements et les montants attendus | 303 commandes sur 98 665 (0,31 %). Somme des écarts absolus : 3 271,95 BRL. | Conserver les montants originaux et signaler les écarts supérieurs à 0,01 BRL, sans correction automatique. Calculer le chiffre d'affaires à partir des prix des articles. |
 | 6 | Doublons complets | 261 831 doublons dans `geolocation` (26,18 %). Aucun dans les 8 autres tables. | Supprimer les doublons complets de `geolocation` dans le staging si cette table est utilisée, sans modifier les données sources. |

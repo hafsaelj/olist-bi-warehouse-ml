@@ -1,5 +1,8 @@
 # Project PDF
 *.pdf
+# Final model
+*.joblib
+extraction_ml.sql
 # Data (download from Kaggle, do not push)
 data/
 *.csv
